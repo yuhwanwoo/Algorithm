@@ -18,8 +18,8 @@ public class _154540 {
     }
 
     public static int[] solution(String[] maps) {
-        int[] answer = {};
         map = new char[maps.length][maps[0].length()];
+        visited = new boolean[maps.length][maps[0].length()];
         for (int i = 0; i < maps.length; i++) {
             map[i] = maps[i].toCharArray();
         }
@@ -28,9 +28,20 @@ public class _154540 {
             for (int j = 0; j < maps[0].length(); j++) {
                 if (!visited[i][j] && Character.isDigit(map[i][j])) {
                     visited[i][j] = true;
-                    dfs(i, j, map[i][j]);
+                    int score = dfs(i, j, map[i][j] - '0');
+                    pq.add(score);
                 }
             }
+        }
+
+        if (pq.isEmpty()) {
+            return new int[]{-1};
+        }
+
+        int[] answer = new int[pq.size()];
+
+        for (int i = 0; i < answer.length; i++) {
+            answer[i] = pq.poll();
         }
 
         return answer;
@@ -45,7 +56,7 @@ public class _154540 {
             if (nx >= 0 && ny >= 0 && nx < map.length && ny < map[0].length && Character.isDigit(map[nx][ny])) {
                 if (!visited[nx][ny]) {
                     visited[nx][ny] = true;
-                    score += dfs(nx, ny, map[nx][ny]);
+                    score += dfs(nx, ny, map[nx][ny] - '0');
                 }
             }
         }
